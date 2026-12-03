@@ -1,3 +1,4 @@
+import { registerModernResources } from "./compat/modernSheet.js";
 import { monkeypatchSheet } from "./lib/itemSheet5e.js";
 import { darkSheetCompat } from "./compat/darksheetCompat.js";
 import { tidy5eSheetCompat } from './compat/tidy5eSheetCompat.js';
@@ -57,6 +58,11 @@ Hooks.on("init", function () {
       game.settings.set("resourcesplus", "localLimit", -1);
     }
     game.settings.set("resourcesplus", "migratedLocalLimit", true);
+  }
+
+  if (game.system.id === "dnd5e" && game.dnd5e?.applications?.actor?.CharacterActorSheet) {
+    registerModernResources();
+    return;
   }
 
   // Init resource list + resource counter
@@ -239,6 +245,7 @@ Hooks.on("init", function () {
  * @param {JQuery} html
  */
 function renderEntitySheetConfig(entity, html) {
+  if (!(html instanceof jQuery)) return;
   if (!game.settings.get("resourcesplus", "useNewSettingsLocation") || entity?.object?.type !== "character") return;
   // fix config height
   html.height("auto");

@@ -35,8 +35,9 @@
   "download": "https://github.com/ardittristan/5eSheet-resourcesPlus/releases/latest/download/resources-plus.zip",
   "id": "resourcesplus",
   "compatibility": {
-    "minimum": "10",
-    "verified": "11"
+    "minimum": "14.370",
+    "verified": "14.370",
+    "maximum": "14"
   },
   "relationships": {
     "requires": [
